@@ -10,8 +10,8 @@ export default function Footer() {
   const t = getTranslations(lang)
 
   return (
-    <footer className="bg-white border-t border-gray-100">
-      <div className="section-container py-8 sm:py-10 lg:py-12">
+    <footer className="bg-white border-t border-gray-100 section-wrapper">
+      <div className="section-container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Contact Info */}
           <div>
