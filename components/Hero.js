@@ -4,156 +4,128 @@ import { motion } from 'framer-motion'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { getTranslations } from '@/lib/i18n'
 import Image from 'next/image'
+import { ArrowRight, Star } from 'lucide-react'
 
 export default function Hero() {
   const { lang } = useLanguage()
   const t = getTranslations(lang)
 
   return (
-    <section className="relative overflow-hidden bg-white pt-16 sm:pt-20">
-      {/* Wave Background Shape */}
-      <div className="absolute top-0 right-0 w-full md:w-[65%] h-full z-0 opacity-50 md:opacity-100">
-        <svg viewBox="0 0 500 500" className="w-full h-full" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgba(162, 210, 255, 0.4)" />
-              <stop offset="100%" stopColor="rgba(162, 210, 255, 0.1)" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,0 Q100,50 150,100 T300,200 T400,350 T500,500 L500,0 Z"
-            fill="url(#waveGradient)"
-          />
-        </svg>
-      </div>
+    <section className="relative pt-32 pb-16 overflow-hidden">
+      {/* Abstract Background Elements */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-[#C5E0DC]/20 rounded-l-[100px] -z-10 blur-3xl opacity-60" />
+      <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-[#FCD5CE]/30 rounded-tr-[100px] -z-10 blur-3xl opacity-60" />
 
-      <div className="section-wrapper relative z-10">
-        <div className="section-container">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="order-2 lg:order-1 text-center lg:text-left"
-            >
-              <h1 
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4 leading-tight" 
-                style={{ fontFamily: 'Nunito, sans-serif' }}
-              >
-                {t.hero.title}
-              </h1>
-              <p 
-                className="text-xl sm:text-2xl lg:text-3xl text-[#A2D2FF] font-bold mb-8" 
-                style={{ fontFamily: 'Quicksand, sans-serif' }}
-              >
-                {t.hero.subtitle}
-              </p>
+      <div className="section-container">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm mb-6 border border-gray-100">
+              <div className="flex -space-x-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="w-8 h-8 rounded-full bg-gray-200 border-2 border-white overflow-hidden relative">
+                     <Image 
+                        src={`https://images.unsplash.com/photo-${i === 1 ? '1544005313-94ddf0286df2' : i === 2 ? '1506794778202-cad84cf45f1d' : '1500648767791-00dcc994a43e'}?w=100&h=100&fit=crop`} 
+                        alt="user" 
+                        fill 
+                        className="object-cover" 
+                     /> 
+                  </div>
+                ))}
+              </div>
+              <span className="text-xs font-bold text-gray-600">500+ {lang === 'uz' ? 'mamnun onalar' : 'довольных мам'}</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-[1.15] mb-6">
+              {lang === 'uz' ? (
+                <>
+                  Farzandingiz <span className="text-[#588B8B]">sog'lig'i</span> <br/>
+                  ishonchli qo'llarda
+                </>
+              ) : (
+                <>
+                  Здоровье вашего <br/>
+                  <span className="text-[#588B8B]">ребёнка</span> в надежных руках
+                </>
+              )}
+            </h1>
+            
+            <p className="text-lg text-gray-500 mb-8 leading-relaxed max-w-lg">
+              {t.hero.subtitle}. {lang === 'uz' 
+                ? "Zamonaviy diagnostika, individual yondashuv va g'amxo'rlik bilan."
+                : "Современная диагностика, индивидуальный подход и забота."}
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4">
               <motion.a
                 href="#booking"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-primary inline-block"
-                style={{ fontFamily: 'Nunito, sans-serif' }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-primary flex items-center justify-center gap-2"
               >
                 {t.hero.cta}
+                <ArrowRight className="w-5 h-5" />
               </motion.a>
-            </motion.div>
+              <motion.a
+                href="#services"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-secondary flex items-center justify-center"
+              >
+                {lang === 'uz' ? 'Xizmatlar haqida' : 'Об услугах'}
+              </motion.a>
+            </div>
 
-            {/* Right Image - Blob Shape */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="order-1 lg:order-2 flex justify-center"
-            >
-              <div className="relative">
-                {/* Blob Background */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-[#A2D2FF]/30 to-[#80ED99]/20 blob-shape" />
-                
-                {/* Doctor Image */}
-                <div className="relative blob-shape overflow-hidden w-[280px] h-[310px] sm:w-[350px] sm:h-[400px] lg:w-[400px] lg:h-[450px]">
-                  <Image
-                    src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&h=700&fit=crop"
-                    alt="Doctor with child"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
+            <div className="mt-12 flex items-center gap-8 text-gray-400 grayscale opacity-70">
+                {/* Placeholders for partner logos or medical icons */}
+                <Star className="w-6 h-6" />
+                <Star className="w-6 h-6" />
+                <Star className="w-6 h-6" />
+                <Star className="w-6 h-6" />
+            </div>
+          </motion.div>
+
+          {/* Right Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative"
+          >
+            <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
+              <Image
+                src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&h=900&fit=crop"
+                alt="Doctor examining child"
+                width={600}
+                height={700}
+                className="w-full h-auto object-cover"
+                priority
+              />
+              
+              {/* Floating Card */}
+              <motion.div 
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/50 flex items-center gap-4"
+              >
+                <div className="w-12 h-12 bg-[#C5E0DC] rounded-full flex items-center justify-center text-[#588B8B]">
+                  <Star className="w-6 h-6 fill-current" />
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats Section */}
-      <div className="stats-bg relative z-10 border-y border-gray-50">
-        <div className="section-container py-10 sm:py-12 lg:py-16">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-center"
-            >
-              <div className="flex items-center justify-center mb-3">
-                <svg className="w-8 h-8 sm:w-10 sm:h-10 text-[#A2D2FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                </svg>
-              </div>
-              <div className="text-3xl sm:text-4xl font-bold text-gray-800">10+</div>
-              <div className="text-gray-600 text-sm sm:text-base">{t.stats.experience}</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-center"
-            >
-              <div className="flex items-center justify-center mb-3">
-                <svg className="w-8 h-8 sm:w-10 sm:h-10 text-[#FFAFCC]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                </svg>
-              </div>
-              <div className="text-3xl sm:text-4xl font-bold text-gray-800">15+</div>
-              <div className="text-gray-600 text-sm sm:text-base">{t.stats.certificates}</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="text-center"
-            >
-              <div className="flex items-center justify-center mb-3">
-                <svg className="w-8 h-8 sm:w-10 sm:h-10 text-[#80ED99]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
-              </div>
-              <div className="text-lg sm:text-xl font-bold text-gray-800 leading-tight px-2">{t.stats.academy}</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="text-center"
-            >
-              <div className="flex items-center justify-center mb-3">
-                <svg className="w-8 h-8 sm:w-10 sm:h-10 text-[#A2D2FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div className="text-3xl sm:text-4xl font-bold text-gray-800">5000+</div>
-              <div className="text-gray-600 text-sm sm:text-base">{t.stats.patients}</div>
-            </motion.div>
-          </div>
+                <div>
+                  <p className="font-bold text-gray-800">{lang === 'uz' ? '15 yil tajriba' : '15 лет опыта'}</p>
+                  <p className="text-xs text-gray-500">{lang === 'uz' ? 'Professional shifokor' : 'Профессиональный врач'}</p>
+                </div>
+              </motion.div>
+            </div>
+            
+            {/* Decorative Dots */}
+            <div className="absolute -top-6 -right-6 w-24 h-24 bg-[url('https://www.transparenttextures.com/patterns/dot-grid.png')] opacity-30"></div>
+          </motion.div>
         </div>
       </div>
     </section>

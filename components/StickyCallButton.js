@@ -11,14 +11,14 @@ export default function StickyCallButton({ phoneNumber = process.env.NEXT_PUBLIC
       animate={{ scale: 1 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-4 right-4 sm:hidden z-50 p-3 rounded-full shadow-2xl flex items-center justify-center"
+      className="fixed bottom-6 right-6 sm:hidden z-50 p-4 rounded-full shadow-2xl flex items-center justify-center text-white"
       style={{
-        background: 'linear-gradient(135deg, #80ED99 0%, #57CC99 100%)',
-        boxShadow: '0 4px 20px rgba(128, 237, 153, 0.5)'
+        backgroundColor: '#588B8B',
+        boxShadow: '0 4px 20px rgba(88, 139, 139, 0.4)'
       }}
       aria-label="Call"
     >
-      <Phone className="w-5 h-5 text-white" />
+      <Phone className="w-6 h-6" />
     </motion.a>
   )
 }
